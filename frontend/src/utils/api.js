@@ -27,6 +27,7 @@ export const authAPI = {
 
 export const dashboardAPI = {
   get: () => api.get('/dashboard'),
+  getRecommandations: () => api.get('/dashboard/recommandations'),
 };
 
 export const villasAPI = {
