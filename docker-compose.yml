@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  chantier-db:
+    image: postgres:14-alpine
+    container_name: chantier-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-chantier_palmeraie}
+      POSTGRES_USER: ${DB_USER:-chantier_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-VotreMotDePasseSecurise123!}
+    volumes:
+      - chantier-pgdata:/var/lib/postgresql/data
+    networks:
+      - chantier-network
+
+  chantier-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chantier-backend
+    restart: unless-stopped
+    depends_on:
+      - chantier-db
+    environment:
+      PORT: 3006
+      NODE_ENV: production
+      DB_HOST: chantier-db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-chantier_palmeraie}
+      DB_USER: ${DB_USER:-chantier_user}
+      DB_PASSWORD: ${DB_PASSWORD:-VotreMotDePasseSecurise123!}
+      JWT_SECRET: ${JWT_SECRET:-votre_secret_jwt_tres_long_et_securise_palmeraie_2024}
+      FRONTEND_URL: https://chantier.smartcodai.com
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    networks:
+      - chantier-network
+
+  chantier-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: chantier-frontend
+    restart: unless-stopped
+    depends_on:
+      - chantier-backend
+    ports:
+      - "4005:80"
+    networks:
+      - chantier-network
+
+volumes:
+  chantier-pgdata:
+
+networks:
+  chantier-network:
+    driver: bridge
