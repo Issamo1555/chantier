@@ -64,7 +64,7 @@ export default function Dashboard() {
       {/* AI Recommendations */}
       <div style={S.aiCard}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: aiData || aiError ? 12 : 0 }}>
-          <div style={S.aiTitle}>✨ Recommandations IA (Gemini)</div>
+          <div style={S.aiTitle}>Analyse et recommandations assistées</div>
           <button onClick={fetchAI} disabled={aiLoading} style={S.aiBtn}>
             {aiLoading ? 'Analyse en cours...' : 'Générer une analyse'}
           </button>
