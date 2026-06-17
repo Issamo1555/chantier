@@ -13,17 +13,23 @@ export default function Layout({ page, setPage, children }) {
   const nav = [
     { id: 'dashboard', icon: '📊', label: 'Tableau de bord' },
     { id: 'saisie',    icon: '✏️', label: 'Saisie avancement', roles: ['admin','conducteur','chef_chantier'] },
-    { id: 'go',        icon: '🏗️', label: 'Gros œuvre' },
+    { id: 'go',        icon: '🏗️', label: 'Gros œuvre + Étanch.' },
     { id: 'fluides',   icon: '💧', label: 'Fluides' },
     { id: 'elec',      icon: '⚡', label: 'Électricité' },
+    { id: 'secondaire',icon: '🔨', label: 'Lot Secondaire' },
+    { id: 'exterieurs',icon: '🌿', label: 'Extérieurs' },
     { id: 'problemes', icon: '⚠️', label: 'Obstacles' },
+    { id: 'planning',  icon: '📅', label: 'Planning', roles: ['admin','conducteur','chef_chantier'] },
     { id: 'users',     icon: '👥', label: 'Utilisateurs', roles: ['admin'] },
   ].filter(n => !n.roles || n.roles.includes(user?.role));
 
   return (
-    <div style={styles.root}>
+    <div className="app-container">
+      {/* Sidebar overlay for mobile */}
+      <div className={`sidebar-overlay ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)}></div>
+
       {/* Sidebar */}
-      <aside style={{ ...styles.sidebar, ...(menuOpen ? styles.sidebarOpen : {}) }}>
+      <aside className={`sidebar ${menuOpen ? 'open' : ''}`} style={styles.sidebar}>
         <div style={styles.sidebarHeader}>
           <span style={styles.sidebarLogo}>🏗️</span>
           <div>
@@ -50,9 +56,9 @@ export default function Layout({ page, setPage, children }) {
       </aside>
 
       {/* Main */}
-      <main style={styles.main}>
+      <main className="main-content" style={styles.main}>
         <div style={styles.topbar}>
-          <button style={styles.menuBtn} onClick={() => setMenuOpen(m => !m)}>☰</button>
+          <button className="topbar-menu-btn" onClick={() => setMenuOpen(m => !m)}>☰</button>
           <h1 style={styles.pageTitle}>
             {nav.find(n => n.id === page)?.icon} {nav.find(n => n.id === page)?.label}
           </h1>
@@ -65,9 +71,7 @@ export default function Layout({ page, setPage, children }) {
 }
 
 const styles = {
-  root: { display:'flex', minHeight:'100vh', background:'#f4f3ee', fontFamily:'system-ui,sans-serif' },
-  sidebar: { width:220, background:'#1a1a18', display:'flex', flexDirection:'column', position:'fixed', top:0, left:0, height:'100vh', zIndex:100, transition:'transform .25s', '@media(max-width:768px)': { transform:'translateX(-100%)' } },
-  sidebarOpen: { transform:'translateX(0)' },
+  sidebar: { background:'#1a1a18', display:'flex', flexDirection:'column' },
   sidebarHeader: { display:'flex', alignItems:'center', gap:10, padding:'1.25rem 1rem', borderBottom:'1px solid #333' },
   sidebarLogo: { fontSize:24 },
   sidebarTitle: { color:'#fff', fontWeight:600, fontSize:14 },
@@ -80,9 +84,8 @@ const styles = {
   userName: { color:'#fff', fontSize:13, fontWeight:500, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' },
   userRole: { color:'#888', fontSize:11 },
   logoutBtn: { background:'none', border:'none', color:'#888', fontSize:18, cursor:'pointer', padding:4 },
-  main: { flex:1, marginLeft:220, display:'flex', flexDirection:'column', minHeight:'100vh' },
+  main: { display:'flex', flexDirection:'column' },
   topbar: { background:'#fff', borderBottom:'1px solid #e0dfd8', padding:'0.75rem 1.5rem', display:'flex', alignItems:'center', gap:12, position:'sticky', top:0, zIndex:50 },
-  menuBtn: { background:'none', border:'none', fontSize:20, cursor:'pointer', display:'none' },
   pageTitle: { flex:1, fontSize:16, fontWeight:600, color:'#1a1a18' },
   dateBadge: { fontSize:12, color:'#6b6b67', background:'#f4f3ee', padding:'4px 10px', borderRadius:20 },
   content: { padding:'1.5rem', flex:1 },

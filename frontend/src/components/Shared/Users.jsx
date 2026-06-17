@@ -78,23 +78,25 @@ export default function Users() {
       )}
 
       <div style={S.card}>
-        <table style={S.tbl}>
-          <thead>
-            <tr>{['Nom complet','Email','Rôle','Statut','Date création',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {users.map(u => (
-              <tr key={u.id}>
-                <td style={{ ...S.td, fontWeight:600 }}>{u.prenom} {u.nom}</td>
-                <td style={{ ...S.td, color:'#6b6b67' }}>{u.email}</td>
-                <td style={S.td}><span style={S.role}>{ROLES[u.role]}</span></td>
-                <td style={S.td}><span style={{ color: u.actif ? '#16a34a' : '#dc2626', fontWeight:700, fontSize:12 }}>{u.actif ? '✓ Actif' : '✗ Inactif'}</span></td>
-                <td style={{ ...S.td, color:'#6b6b67', fontSize:12 }}>{new Date(u.created_at).toLocaleDateString('fr-FR')}</td>
-                <td style={S.td}><button onClick={() => startEdit(u)} style={S.editBtn}>✏️ Modifier</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-responsive-container">
+          <table style={S.tbl}>
+            <thead>
+              <tr>{['Nom complet','Email','Rôle','Statut','Date création',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {users.map(u => (
+                <tr key={u.id}>
+                  <td style={{ ...S.td, fontWeight:600 }}>{u.prenom} {u.nom}</td>
+                  <td style={{ ...S.td, color:'#6b6b67' }}>{u.email}</td>
+                  <td style={S.td}><span style={S.role}>{ROLES[u.role]}</span></td>
+                  <td style={S.td}><span style={{ color: u.actif ? '#16a34a' : '#dc2626', fontWeight:700, fontSize:12 }}>{u.actif ? '✓ Actif' : '✗ Inactif'}</span></td>
+                  <td style={{ ...S.td, color:'#6b6b67', fontSize:12 }}>{new Date(u.created_at).toLocaleDateString('fr-FR')}</td>
+                  <td style={S.td}><button onClick={() => startEdit(u)} style={S.editBtn}>✏️ Modifier</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -109,7 +111,7 @@ const S = {
   inp: { width:'100%', padding:'8px 10px', border:'1px solid #d0cfca', borderRadius:8, fontSize:13, boxSizing:'border-box' },
   saveBtn: { padding:'9px 18px', background:'#1a1a18', color:'#fff', border:'none', borderRadius:8, fontSize:13, fontWeight:600, cursor:'pointer' },
   cancelBtn: { padding:'9px 18px', background:'#f4f3ee', color:'#333', border:'1px solid #e0dfd8', borderRadius:8, fontSize:13, cursor:'pointer' },
-  card: { background:'#fff', border:'1px solid #e0dfd8', borderRadius:12, padding:'0.5rem', overflowX:'auto' },
+  card: { background:'#fff', border:'1px solid #e0dfd8', borderRadius:12, padding:'0.5rem' },
   tbl: { width:'100%', borderCollapse:'collapse', fontSize:13 },
   th: { textAlign:'left', padding:'7px 10px', fontSize:10, fontWeight:700, color:'#6b6b67', borderBottom:'2px solid #e0dfd8', textTransform:'uppercase', letterSpacing:'.04em', background:'#fafaf7' },
   td: { padding:'8px 10px', borderBottom:'1px solid #f0efe8', verticalAlign:'middle' },

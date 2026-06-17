@@ -2,16 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { villasAPI, avanAPI } from '../../utils/api';
 
 const CORPS = [
-  { id:'go',      label:'Gros œuvre',   icon:'🏗️' },
-  { id:'fluides', label:'Fluides',       icon:'💧' },
-  { id:'elec',    label:'Électricité',  icon:'⚡' },
+  { id:'go',         label:'Gros œuvre + Étanchéité', icon:'🏗️' },
+  { id:'fluides',    label:'Fluides',                  icon:'💧' },
+  { id:'elec',       label:'Électricité',             icon:'⚡' },
+  { id:'secondaire', label:'Lot Secondaire',           icon:'🔨' },
+  { id:'exterieurs', label:'Extérieurs',               icon:'🌿' },
 ];
 
 const TACHES = {
   go: [
     {code:'DALLAGE',nom:'Dallage'},{code:'PT_RDC',nom:'Poteaux RDC'},{code:'PH_RDC',nom:'Plancher RDC'},
-    {code:'PT_1ER',nom:'Poteaux 1er'},{code:'PH_1ER',nom:'Plancher 1er'},{code:'ACROTERE',nom:'Acrotère'},
-    {code:'MAC_RDC',nom:'Maçonnerie RDC'},{code:'MAC_1ER',nom:'Maçonnerie 1er'},{code:'FAUX_CAD',nom:'Faux cadres ALU'},
+    {code:'PT_1ER',nom:'Poteaux 1er'},{code:'PH_1ER',nom:'Plancher 1er'},
+    {code:'MAC_RDC',nom:'Maçonnerie RDC'},{code:'MAC_1ER',nom:'Maçonnerie 1er'},{code:'ACROTERE',nom:'Acrotère'},
+    {code:'FAUX_CAD',nom:'Faux cadres ALU et Bois'},
+    {code:'FORME_PENTE',nom:'Forme de pente'},{code:'ECRAN_VAPEUR',nom:'Écran pare-vapeur'},
+    {code:'MEMBRANE_2C',nom:'Membrane 2 couches Py 2.5+2.5'},
+    {code:'ESSAIS_ETANCH',nom:'Essais étanchéité'},{code:'PROTEC_MECA',nom:'Protection mécanique'},
   ],
   fluides: [
     {code:'F29_EVAC',nom:'Évacuation PVC (lot 29)'},{code:'F29_ALIM',nom:'Alimentation PPR (lot 29)'},
@@ -21,6 +27,18 @@ const TACHES = {
   ],
   elec: [
     {code:'TUBAGE',nom:'Tubage'},{code:'TABLEAU',nom:'Pose tableau électrique'},
+    {code:'FILERIE',nom:'Filerie'},{code:'REMPL_TAB',nom:'Remplissage tableaux'},
+    {code:'POSE_APP',nom:'Pose appareillage'},{code:'ESSAIS_ELEC',nom:'Essais électriques'},
+  ],
+  secondaire: [
+    {code:'ENDUIT_PROJ',nom:'Enduit projeté'},
+    {code:'REV_SOL',nom:'Revêtement sol'},{code:'REV_MUR',nom:'Revêtement murale'},
+    {code:'FAUX_PLAF',nom:'Faux plafond'},{code:'PEINTURE',nom:'Peinture'},
+    {code:'MENU_ALU',nom:'Menuiserie Alu'},{code:'MENU_BOIS',nom:'Menuiserie Bois'},
+  ],
+  exterieurs: [
+    {code:'PISCINE',nom:'Équipement piscine'},{code:'ESP_VERTS',nom:'Espaces verts'},
+    {code:'MUR_CLOT',nom:'Mur clôture'},
   ],
 };
 
@@ -59,7 +77,7 @@ export default function Saisie() {
       setDetail(r.data);
       // Initialiser le formulaire avec les valeurs actuelles
       const init = {};
-      const src = corps === 'go' ? r.data.go : corps === 'fluides' ? r.data.fluides : r.data.elec;
+      const src = corps === 'go' ? r.data.go : corps === 'fluides' ? r.data.fluides : corps === 'elec' ? r.data.elec : corps === 'secondaire' ? r.data.secondaire : r.data.exterieurs;
       src.forEach(t => { init[t.code] = parseFloat(t.pourcentage) || 0; });
       setForm(init);
     } catch {}
@@ -109,13 +127,13 @@ export default function Saisie() {
         <div style={S.cardTitle}>Sélectionner une villa</div>
         <div style={S.villaGrid}>
           {villas.map(v => {
-            const avg = corps === 'go' ? v.avg_go : corps === 'fluides' ? v.avg_fluides : v.avg_elec;
+            const avg = corps === 'go' ? v.avg_go : corps === 'fluides' ? v.avg_fluides : corps === 'elec' ? v.avg_elec : corps === 'secondaire' ? v.avg_secondaire : v.avg_exterieurs;
             const sel = villa?.id === v.id;
             const c = avg >= 90 ? '#16a34a' : avg >= 50 ? '#2563eb' : avg > 0 ? '#d97706' : '#aaa';
             return (
               <button key={v.id} onClick={() => chargerVilla(v)}
                 style={{ ...S.villaBtn, ...(sel ? S.villaBtnSel : {}), borderColor: sel ? '#1a1a18' : c+'50', background: c+'12' }}>
-                <div style={{ fontSize:10, fontWeight:700, color:c }}>V{v.numero}</div>
+                <div style={{ fontSize:10, fontWeight:700, color:c }}>{v.numero === 999 ? 'Maison' : 'V' + v.numero}</div>
                 <div style={{ fontSize:13, fontWeight:700, color:c }}>{parseFloat(avg||0).toFixed(0)}%</div>
               </button>
             );
@@ -128,7 +146,7 @@ export default function Saisie() {
         <div style={S.card}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
             <div>
-              <div style={S.cardTitle}>Villa {villa.numero} — Type {villa.type_villa}</div>
+              <div style={S.cardTitle}>{villa.numero === 999 ? 'Maison' : 'Villa ' + villa.numero} — Type {villa.type_villa}</div>
               <div style={{ fontSize:12, color:'#6b6b67' }}>Avancement moyen : <strong style={{ color: avgCorps >= 90 ? '#16a34a' : avgCorps >= 50 ? '#2563eb' : '#d97706' }}>{avgCorps}%</strong></div>
             </div>
             <button onClick={handleSave} disabled={saving} style={S.saveBtn}>

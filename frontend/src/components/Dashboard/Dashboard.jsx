@@ -48,13 +48,14 @@ export default function Dashboard() {
   ];
 
   const villaChartData = go.villas.slice(0, 20).map(v => ({
-    name: `V${v.numero}`, avg: parseFloat(v.avg)
+    name: v.numero === 999 ? 'Maison' : `V${v.numero}`, avg: parseFloat(v.avg)
   }));
 
   return (
     <div>
       {/* KPIs */}
-      <div style={S.grid4}>
+      <div className="grid-4">
+        <Metric val={go.villas.length} label="Nombre total de villas" color="#7c3aed" />
         <Metric val={`${go.global}%`} label="Avancement global G.O." />
         <Metric val={go.terminees} label="Villas terminées (≥90%)" color="#16a34a" />
         <Metric val={go.en_cours} label="En cours (50–89%)" color="#2563eb" />
@@ -74,7 +75,7 @@ export default function Dashboard() {
       </div>
 
       {/* Charts row */}
-      <div style={S.grid2}>
+      <div className="grid-2">
         <div style={S.card}>
           <div style={S.cardTitle}>Avancement G.O. par villa (20 premières)</div>
           <ResponsiveContainer width="100%" height={220}>
@@ -118,26 +119,28 @@ export default function Dashboard() {
       {/* Activité récente */}
       <div style={S.card}>
         <div style={S.cardTitle}>Activité récente</div>
-        <table style={S.tbl}>
-          <thead>
-            <tr>
-              {['Date & heure','Villa','Type','Pourcentage','Saisi par'].map(h => (
-                <th key={h} style={S.th}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {activite_recente.map((a, i) => (
-              <tr key={i}>
-                <td style={S.td}>{new Date(a.created_at).toLocaleString('fr-FR')}</td>
-                <td style={S.td}>{a.villa_numero ? `V${a.villa_numero}` : '—'}</td>
-                <td style={S.td}><span style={S.tag}>{a.table_cible.replace('avancement_','').toUpperCase()}</span></td>
-                <td style={S.td}><strong>{a.nouvelles_valeurs?.pourcentage ?? '—'}%</strong></td>
-                <td style={S.td}>{a.utilisateur}</td>
+        <div className="table-responsive-container">
+          <table style={S.tbl}>
+            <thead>
+              <tr>
+                {['Date & heure','Villa','Type','Pourcentage','Saisi par'].map(h => (
+                  <th key={h} style={S.th}>{h}</th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {activite_recente.map((a, i) => (
+                <tr key={i}>
+                  <td style={S.td}>{new Date(a.created_at).toLocaleString('fr-FR')}</td>
+                  <td style={S.td}>{a.villa_numero ? (a.villa_numero === 999 ? 'Maison' : `V${a.villa_numero}`) : '—'}</td>
+                  <td style={S.td}><span style={S.tag}>{a.table_cible.replace('avancement_','').toUpperCase()}</span></td>
+                  <td style={S.td}><strong>{a.nouvelles_valeurs?.pourcentage ?? '—'}%</strong></td>
+                  <td style={S.td}>{a.utilisateur}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -145,8 +148,6 @@ export default function Dashboard() {
 
 const S = {
   loading: { padding:'2rem', textAlign:'center', color:'#6b6b67' },
-  grid4: { display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))', gap:12, marginBottom:16 },
-  grid2: { display:'grid', gridTemplateColumns:'1fr 1fr', gap:16, marginBottom:16 },
   metric: { background:'#fff', border:'1px solid #e0dfd8', borderRadius:10, padding:'1rem', textAlign:'center' },
   metricVal: { fontSize:26, fontWeight:700 },
   metricLbl: { fontSize:11, color:'#6b6b67', marginTop:4, fontWeight:500 },

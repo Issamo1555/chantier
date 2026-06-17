@@ -8,6 +8,7 @@ const Saisie     = lazy(() => import('./components/Shared/Saisie'));
 const Problemes  = lazy(() => import('./components/Problemes/Problemes'));
 const AvanTable  = lazy(() => import('./components/Shared/AvanTable'));
 const Users      = lazy(() => import('./components/Shared/Users'));
+const Planning   = lazy(() => import('./components/Planning/Planning'));
 
 function AppInner() {
   const { user, loading } = useAuth();
@@ -28,10 +29,13 @@ function AppInner() {
     switch (page) {
       case 'dashboard': return <Dashboard />;
       case 'saisie':    return <Saisie />;
-      case 'go':        return <AvanTable corps="go" titre="Gros œuvre" />;
+      case 'go':        return <AvanTable corps="go" titre="Gros œuvre + Étanchéité" />;
       case 'fluides':   return <AvanTable corps="fluides" titre="Fluides" />;
       case 'elec':      return <AvanTable corps="elec" titre="Électricité" />;
+      case 'secondaire':return <AvanTable corps="secondaire" titre="Lot Secondaire" />;
+      case 'exterieurs':return <AvanTable corps="exterieurs" titre="Extérieurs" />;
       case 'problemes': return <Problemes />;
+      case 'planning':  return <Planning />;
       case 'users':     return <Users />;
       default:          return <Dashboard />;
     }

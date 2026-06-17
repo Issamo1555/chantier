@@ -59,7 +59,7 @@ export default function AvanTable({ corps, titre }) {
         <span style={{ marginLeft:'auto', fontSize:12, color:'#6b6b67' }}>{villas.length} villas</span>
       </div>
       <div style={S.card}>
-        <div style={{ overflowX:'auto' }}>
+        <div className="table-responsive-container">
           <table style={S.tbl}>
             <thead>
               <tr>
@@ -74,7 +74,7 @@ export default function AvanTable({ corps, titre }) {
                 const { bg, col } = pill(v.avg);
                 return (
                   <tr key={v.villa}>
-                    <td style={{ ...S.td, fontWeight:700 }}>V{v.villa}</td>
+                    <td style={{ ...S.td, fontWeight:700 }}>{v.villa === 999 ? 'Maison' : 'V' + v.villa}</td>
                     <td style={{ ...S.td, color:'#6b6b67' }}>T{v.type}</td>
                     {tachesList.map(t => {
                       const val = v.taches[t.code]?.pct ?? null;

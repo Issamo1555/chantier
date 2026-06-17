@@ -54,4 +54,21 @@ export const usersAPI = {
   modifier: (id, data) => api.put(`/utilisateurs/${id}`, data),
 };
 
+export const planningAPI = {
+  liste: (params) => api.get('/planning', { params }),
+  creer: (data) => api.post('/planning', data),
+  modifier: (id, data) => api.put(`/planning/${id}`, data),
+  supprimer: (id) => api.delete(`/planning/${id}`),
+  syncArticles: (id, articles) => api.put(`/planning/${id}/articles`, { articles }),
+  uploadDocument: (id, data) => api.post(`/planning/${id}/documents`, data),
+  downloadDocument: (id) => api.get(`/planning/documents/${id}/download`, { responseType: 'blob' }),
+  supprimerDocument: (id) => api.delete(`/planning/documents/${id}`),
+};
+
+export const typesTravauxAPI = {
+  liste: () => api.get('/types-travaux'),
+  creer: (data) => api.post('/types-travaux', data),
+  supprimer: (id) => api.delete(`/types-travaux/${id}`),
+};
+
 export default api;

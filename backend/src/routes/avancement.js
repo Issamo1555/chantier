@@ -8,6 +8,8 @@ const TABLES = {
   go: { table: 'avancement_go', taches: 'taches_go' },
   fluides: { table: 'avancement_fluides', taches: 'taches_fluides' },
   elec: { table: 'avancement_elec', taches: 'taches_elec' },
+  secondaire: { table: 'avancement_secondaire', taches: 'taches_secondaire' },
+  exterieurs: { table: 'avancement_exterieurs', taches: 'taches_exterieurs' },
 };
 
 // GET /api/avancement/:corps — tableau complet d'un corps d'état

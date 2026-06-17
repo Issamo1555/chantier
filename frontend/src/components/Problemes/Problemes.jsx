@@ -102,30 +102,32 @@ export default function Problemes() {
       )}
 
       <div style={S.card}>
-        <table style={S.tbl}>
-          <thead>
-            <tr>{['Villa','Corps','Priorité','Problème','Solution','Décision','Statut','Signalé par','Date',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {items.map(p => (
-              <tr key={p.id}>
-                <td style={S.td}><strong>{p.villa_numero ? `V${p.villa_numero}` : '—'}</strong></td>
-                <td style={S.td}>{CORPS_LABELS[p.corps_etat]}</td>
-                <td style={S.td}><span style={{ color: PRIORITE_COLORS[p.priorite], fontWeight:700, fontSize:12 }}>⬤ {p.priorite}</span></td>
-                <td style={{ ...S.td, maxWidth:200 }}>{p.titre}</td>
-                <td style={{ ...S.td, maxWidth:160, color:'#6b6b67', fontSize:12 }}>{p.solution||'—'}</td>
-                <td style={{ ...S.td, maxWidth:160, color:'#6b6b67', fontSize:12 }}>{p.decision||'—'}</td>
-                <td style={S.td}><PillStatut s={p.statut} /></td>
-                <td style={{ ...S.td, color:'#6b6b67', fontSize:12 }}>{p.signale_par_nom}</td>
-                <td style={{ ...S.td, color:'#6b6b67', fontSize:11 }}>{new Date(p.created_at).toLocaleDateString('fr-FR')}</td>
-                <td style={S.td}>
-                  {canEdit && <button onClick={() => startEdit(p)} style={S.editBtn}>✏️</button>}
-                </td>
-              </tr>
-            ))}
-            {!items.length && <tr><td colSpan={10} style={{ textAlign:'center', padding:'2rem', color:'#6b6b67' }}>Aucun problème signalé</td></tr>}
-          </tbody>
-        </table>
+        <div className="table-responsive-container">
+          <table style={S.tbl}>
+            <thead>
+              <tr>{['Villa','Corps','Priorité','Problème','Solution','Décision','Statut','Signalé par','Date',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {items.map(p => (
+                <tr key={p.id}>
+                  <td style={S.td}><strong>{p.villa_numero ? `V${p.villa_numero}` : '—'}</strong></td>
+                  <td style={S.td}>{CORPS_LABELS[p.corps_etat]}</td>
+                  <td style={S.td}><span style={{ color: PRIORITE_COLORS[p.priorite], fontWeight:700, fontSize:12 }}>⬤ {p.priorite}</span></td>
+                  <td style={{ ...S.td, maxWidth:200 }}>{p.titre}</td>
+                  <td style={{ ...S.td, maxWidth:160, color:'#6b6b67', fontSize:12 }}>{p.solution||'—'}</td>
+                  <td style={{ ...S.td, maxWidth:160, color:'#6b6b67', fontSize:12 }}>{p.decision||'—'}</td>
+                  <td style={S.td}><PillStatut s={p.statut} /></td>
+                  <td style={{ ...S.td, color:'#6b6b67', fontSize:12 }}>{p.signale_par_nom}</td>
+                  <td style={{ ...S.td, color:'#6b6b67', fontSize:11 }}>{new Date(p.created_at).toLocaleDateString('fr-FR')}</td>
+                  <td style={S.td}>
+                    {canEdit && <button onClick={() => startEdit(p)} style={S.editBtn}>✏️</button>}
+                  </td>
+                </tr>
+              ))}
+              {!items.length && <tr><td colSpan={10} style={{ textAlign:'center', padding:'2rem', color:'#6b6b67' }}>Aucun problème signalé</td></tr>}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -142,7 +144,7 @@ const S = {
   inp: { width:'100%', padding:'8px 10px', border:'1px solid #d0cfca', borderRadius:8, fontSize:13, boxSizing:'border-box' },
   saveBtn: { padding:'9px 18px', background:'#1a1a18', color:'#fff', border:'none', borderRadius:8, fontSize:13, fontWeight:600, cursor:'pointer' },
   cancelBtn: { padding:'9px 18px', background:'#f4f3ee', color:'#333', border:'1px solid #e0dfd8', borderRadius:8, fontSize:13, cursor:'pointer' },
-  card: { background:'#fff', border:'1px solid #e0dfd8', borderRadius:12, padding:'1rem 1.25rem', overflowX:'auto' },
+  card: { background:'#fff', border:'1px solid #e0dfd8', borderRadius:12, padding:'1rem 1.25rem' },
   tbl: { width:'100%', borderCollapse:'collapse', fontSize:13 },
   th: { textAlign:'left', padding:'7px 10px', fontSize:10, fontWeight:700, color:'#6b6b67', borderBottom:'2px solid #e0dfd8', textTransform:'uppercase', letterSpacing:'.04em', whiteSpace:'nowrap' },
   td: { padding:'8px 10px', borderBottom:'1px solid #f0efe8', verticalAlign:'middle' },
